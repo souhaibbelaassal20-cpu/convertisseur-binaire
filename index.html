@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Méthode Personnelle de Conversion Décimal → Binaire</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+.container {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 800px;
+    margin: auto;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    background: #38bdf8;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+.result {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+.steps {
+    margin-top: 20px;
+    text-align: left;
+    font-size: 14px;
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Conversion Décimal → Binaire</h1>
+<p>Basée sur ma formule personnelle :</p>
+<p>
+B = 1(N/2) + 9(N/2²) + 89(N/2³) + 889(N/2⁴) + ... + (88...89)(N/2ⁿ) + z
+</p>
+
+<input type="number" id="decimalInput" placeholder="Entrez un nombre">
+<button onclick="convertir()">Convertir</button>
+
+<div class="result" id="result"></div>
+<div class="steps" id="steps"></div>
+
+</div>
+
+<script>
+
+function convertir() {
+
+    let D = parseInt(document.getElementById("decimalInput").value);
+    if (isNaN(D) || D < 0) {
+        alert("Veuillez entrer un entier naturel valide.");
+        return;
+    }
+
+    let N, z;
+
+    if (D % 2 === 0) {
+        N = D;
+        z = 0;
+    } else {
+        N = D - 1;
+        z = 1;
+    }
+
+    let n = 1;
+    let B = 0;
+    let details = "";
+
+    while (N / Math.pow(2, n) >= 0.5) {
+
+        let R = N / Math.pow(2, n);
+
+        let partieEntiere = Math.floor(R);
+        let premiereDecimale = Math.floor((R - partieEntiere) * 10);
+
+        let A;
+
+        if (premiereDecimale < 5) {
+            A = partieEntiere;
+        } else {
+            A = partieEntiere + 1;
+        }
+
+        let C;
+
+        if (n === 1) {
+            C = 1;
+        } else {
+            C = parseInt("8".repeat(n - 2) + "9");
+        }
+
+        B += C * A;
+
+        details += "n=" + n +
+                   " | N/2^n=" + R.toFixed(5) +
+                   " | A=" + A +
+                   " | C=" + C +
+                   " | C×A=" + (C*A) +
+                   "<br>";
+
+        n++;
+    }
+
+    B += z;
+
+    details += "<br>z = " + z;
+
+    document.getElementById("result").innerText =
+        "Résultat Binaire : " + B;
+
+    document.getElementById("steps").innerHTML = details;
+}
+
+</script>
+
+</body>
+</html>
